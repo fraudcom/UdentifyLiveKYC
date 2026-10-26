@@ -12,13 +12,13 @@ let package = Package(
             targets: ["UdentifyLiveKYC"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "26.3.0928"),
+        .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "26.4.1023-beta"),
     ],
     targets: [
         .binaryTarget(
             name: "UdentifyLiveKYC",
-            url: "https://api.github.com/repos/fraudcom/mobile/releases/assets/595587647.zip",
-            checksum: "f94a8ba4cc5f26041d9633d2ac94a7e87f34ed1fca3acee4fcfbcfbd42f2f680"
+            url: "https://api.github.com/repos/fraudcom/mobile/releases/assets/677856574.zip",
+            checksum: "441d78afb109090d38e05e4be8c81b7650c3ebc465b906cbdc7343836f4640e7"
         )
     ]
 )
