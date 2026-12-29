@@ -43,16 +43,18 @@ Or in Xcode:
 2. Enter the repository URL: `https://github.com/fraudcom/UdentifyLiveKYC.git`.
 3. Select **Exact Version**, enter the release and add the package.
 
-Add UdentifyVC, UdentifyCommons and the modules you need the same way, at the same version.
+Add UdentifyVC, UdentifyCommons and the modules you need the same way, at the same version. They are not added automatically, and SPM does not check that the versions match. LiveKitWebRTC and RustLiveKitFFI come with the UdentifyVC package; do not add them yourself.
+
+> [!NOTE]
+> **Upgrading from an earlier release:** if you added the `webrtc-xcframework` package before, remove it under **Project > Package Dependencies**.
 
 ### Manual (xcframework)
-1. Drag `UdentifyLiveKYC.xcframework`, `UdentifyVC.xcframework`, `UdentifyCommons.xcframework` and the module frameworks you need into your project.
+1. Drag `UdentifyLiveKYC.xcframework`, `UdentifyVC.xcframework`, `LiveKitWebRTC.xcframework`, `RustLiveKitFFI.xcframework`, `UdentifyCommons.xcframework` and the module frameworks you need into your project. Take all of them from the same release. `UdentifyVC.xcframework` needs the two LiveKit frameworks; if one is missing, the app fails at launch.
 2. Set each one to **Embed & Sign** under **Targets > General > Frameworks, Libraries, and Embedded Content**.
 3. If you add `UdentifyFACE.xcframework`, add `Lottie.xcframework` too. Without it the app crashes at launch.
-4. Go to **File > Add Package Dependencies**, enter `https://github.com/livekit/webrtc-xcframework.git` and choose **Exact Version** `144.7559.3`. `UdentifyVC.xcframework` links against it.
 
 > [!CAUTION]
-> With the xcframework setup, do not add `livekit/client-sdk-swift`. It causes duplicate-symbol build errors.
+> Do not add `livekit/client-sdk-swift` or `livekit/webrtc-xcframework` to your app. UdentifyVC carries LiveKit with it; using LiveKit separately in the same app is not supported.
 
 ### Complete the video call setup
 Follow [UdentifyVC](https://github.com/fraudcom/UdentifyVC) for the call itself: the call screen strings, the delegate and the call screen customisation.
@@ -154,7 +156,8 @@ let liveKYCOptions = VCLiveKYCOptions(
 ## 🛠 Dependencies
 - [UdentifyVC](https://github.com/fraudcom/UdentifyVC) and [UdentifyCommons](https://github.com/fraudcom/UdentifyCommons)
 - Optional: [UdentifyOCR](https://github.com/fraudcom/UdentifyOCR), [UdentifyFACE](https://github.com/fraudcom/UdentifyFACE), [UdentifyNFC](https://github.com/fraudcom/UdentifyNFC)
-- [LiveKitWebRTC](https://github.com/livekit/webrtc-xcframework) - MIT License
+- [LiveKitWebRTC](https://github.com/livekit/webrtc-xcframework) (delivered with UdentifyVC) - MIT License
+- [RustLiveKitFFI](https://github.com/livekit/livekit-uniffi-xcframework) (delivered with UdentifyVC) - Apache 2.0 License
 - [Lottie](https://github.com/airbnb/lottie-ios) (with UdentifyFACE) - Apache 2.0 License
 
 ## 📄 License
@@ -163,11 +166,19 @@ UdentifyLiveKYC is proprietary software. Copyright © 2026 Fraud.com Internation
 
 ## 🙏 Third-Party Licenses
 
-UdentifyLiveKYC does not bundle third-party code. Your app adds the following libraries itself:
+UdentifyLiveKYC does not bundle third-party code.
+
+Delivered with UdentifyVC:
+
+### RustLiveKitFFI (LiveKit UniFFI)
+- **License:** Apache License 2.0
+- **Repository:** [https://github.com/livekit/livekit-uniffi-xcframework](https://github.com/livekit/livekit-uniffi-xcframework)
 
 ### LiveKitWebRTC
 - **License:** MIT License
 - **Repository:** [https://github.com/livekit/webrtc-xcframework](https://github.com/livekit/webrtc-xcframework)
+
+Added by your app, with UdentifyFACE:
 
 ### Lottie
 - **License:** Apache License 2.0
